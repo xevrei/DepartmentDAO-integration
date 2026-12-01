@@ -78,6 +78,19 @@ public class DatabaseInitializer {
             );
         """;
 
+        // SQL statement to create the department table
+        String createDepartmentTable = """
+            CREATE TABLE IF NOT EXISTS department (
+            -- Primary Key
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            -- Department Information
+            department_name TEXT NOT NULL UNIQUE,
+            description TEXT
+            );
+        
+        """;
+
         // Indexes for frequently queried columns
         String createIndexes = """
             CREATE INDEX IF NOT EXISTS idx_personnel_employee_number ON personnel(employee_number);
@@ -96,7 +109,10 @@ public class DatabaseInitializer {
                 // Execute indexes creation
                 stmt.execute(createIndexes);
 
-                System.out.println("Database initialization successful: 'personnel' table and indexes verified.");
+                // Executes department table creation
+                stmt.execute(createDepartmentTable);
+
+                System.out.println("Database initialization successful: 'personnel' and 'department' table and indexes verified.");
             }
     }
 
@@ -108,7 +124,8 @@ public class DatabaseInitializer {
     public static void resetDatabase(Connection conn) throws SQLException {
 
         String[] tables = {
-            "personnel"
+            "personnel",
+            "department"
         };
 
         try (Statement stmt = conn.createStatement()) {
